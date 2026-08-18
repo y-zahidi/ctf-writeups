@@ -1,64 +1,83 @@
 # ctf-writeups
 
-My walkthroughs of TryHackMe / HackTheBox / boot2root machines. Methodology over flags — every writeup follows the same skeleton, so the *thinking* is what's reusable, not the specific exploit.
+**Authorized adversary practice · methodology · defensive takeaways**
 
-If you're looking for a copy-paste exploit, this isn't the right repo. If you're looking for the reasoning chain that gets you from "open port" to "root shell", read on.
+A structured record of TryHackMe, Hack The Box, and boot2root exercises. The purpose is not to collect flags or publish copy-paste exploitation. It is to build repeatable reasoning, understand attack paths, and identify the telemetry and hardening opportunities that defenders need to see.
 
-## Writeup template
+> **Responsible use:** Every target documented here was accessed only in an authorized training platform, CTF, owned lab, or explicitly permitted environment. Do not reproduce these techniques against systems you do not own or lack written permission to test.
 
-Every machine here uses the same shape ([`TEMPLATE.md`](TEMPLATE.md)):
+[Validation workflow](#from-attack-path-to-defensive-insight) · [Write-up template](TEMPLATE.md) · [Pentest notes](https://github.com/y-zahidi/pentest-cheatsheet) · [Detection lab](https://github.com/y-zahidi/home-lab-siem)
 
-1. **Box card** — platform, OS, difficulty, release date, tags.
-2. **Recon** — nmap output and what jumped out.
-3. **Enumeration** — per-service investigation, with the actual commands I ran.
-4. **Foothold** — the path from anonymous to first shell.
-5. **Privilege escalation** — first shell to root.
-6. **Lessons learned** — the *one thing* I want to remember the next time I see this pattern.
+---
 
-The "lessons learned" section is the whole point. I write it last, after the box is rooted, and I try to express it as a generalisable rule (e.g. "any time SMB null-session works, run `nxc smb -u '' -p '' --shares` *before* anything else") rather than a box-specific note.
+## From attack path to defensive insight
+
+| Understand the surface | Validate the path | Improve the defense |
+|:--|:--|:--|
+| Reconnaissance and enumeration establish what is exposed. | The lab-only path shows how a weakness can be chained. | The final takeaway identifies useful telemetry, a detection hypothesis, and a hardening question. |
+
+The repository is part of my authorized security practice: offensive learning is valuable when it produces a better defensive question.
+
+---
+
+## What every write-up contains
+
+Each walkthrough follows the same structure in [`TEMPLATE.md`](TEMPLATE.md) so that the methodology—not the individual command—is reusable.
+
+| Section | Purpose |
+|:--|:--|
+| **Box card** | Declares the authorized platform, operating system, difficulty, and scope. |
+| **Reconnaissance** | Records the observed attack surface and the reasoning behind the next step. |
+| **Enumeration** | Shows how each reachable service was investigated. |
+| **Foothold** | Explains the controlled training path to initial access. |
+| **Privilege escalation** | Documents the reasoning from limited access to elevated access. |
+| **Defensive takeaway** | Captures useful telemetry, a defensive detection idea, and a hardening action. |
+
+Flags are redacted. The goal is to communicate decision-making and defensive learning, not to publish solutions without context.
+
+---
 
 ## Index
 
 ### TryHackMe
 
-| Box | OS | Difficulty | Tags | Writeup |
+| Box | Operating system | Difficulty | Focus | Write-up |
 |---|---|---|---|---|
-| [Blue](tryhackme/blue) | Windows 7 | Easy | EternalBlue · MS17-010 · SMB | [`tryhackme/blue/README.md`](tryhackme/blue/README.md) |
+| [Blue](tryhackme/blue) | Windows 7 | Easy | SMB and MS17-010 | [Read the write-up](tryhackme/blue/README.md) |
 
-### HackTheBox
+### Hack The Box
 
-| Box | OS | Difficulty | Tags | Writeup |
+| Box | Operating system | Difficulty | Focus | Write-up |
 |---|---|---|---|---|
-| [Lame](hackthebox/lame) | Linux | Easy | Samba · CVE-2007-2447 · userland-RCE | [`hackthebox/lame/README.md`](hackthebox/lame/README.md) |
+| [Lame](hackthebox/lame) | Linux | Easy | Samba and CVE-2007-2447 | [Read the write-up](hackthebox/lame/README.md) |
 
-> More boxes will land here as I work through them. The two above are deliberate "first writeup" picks — they're old, documented to death, and the point is to demonstrate the writeup format more than the boxes themselves.
+The initial machines are deliberately well-known training targets. They demonstrate the documentation format and allow the methodology to be read without presenting novelty as a substitute for quality.
 
-## Conventions
+---
 
-- `$BOX` — IP of the target machine.
-- `$ATTACKER` — IP of my Kali box on the lab network (typically `tun0`).
-- `<flag>` — redacted flag content (the writeup never publishes the actual flag value).
-- Paths in code blocks are absolute when they matter.
+## Reading conventions
 
-## Why I bother writing these up
+| Label | Meaning |
+|:--|:--|
+| `$BOX` | The target address assigned inside the authorized lab. |
+| `$ATTACKER` | The address of the local training machine on the lab network. |
+| `<flag>` | Redacted CTF flag content. |
+| Code blocks | Commands used in the documented authorized environment, not instructions for third-party systems. |
 
-Three reasons:
+---
 
-1. **Forces structured thinking.** If I can't articulate why I tried a thing, I probably got there by accident, and I won't get there a second time.
-2. **Searchable second brain.** When I see the same Samba banner on a different box six months later, I can grep my own notes faster than the internet.
-3. **Honest portfolio signal.** A walkthrough I wrote is verifiable evidence I actually ran the commands.
+## Companion work
 
-## Companion repos
+| Repository | Connection |
+|:--|:--|
+| [pentest-cheatsheet](https://github.com/y-zahidi/pentest-cheatsheet) | Concise methodology notes that support the write-ups. |
+| [home-lab-siem](https://github.com/y-zahidi/home-lab-siem) | The defensive telemetry, detection, and validation side of the same practice. |
+| [DECEPTR-UNIFIED](https://github.com/y-zahidi/DECEPTR-UNIFIED) | A cyberdeception and validation architecture showcase. |
 
-- **[pentest-cheatsheet](https://github.com/y-zahidi/pentest-cheatsheet)** — the recipe book the writeups call back to.
-- **[home-lab-siem](https://github.com/y-zahidi/home-lab-siem)** — the defensive side of the same skill set.
+---
 
 ## License
 
 [MIT](LICENSE).
 
-## Disclaimer
-
-Every box covered here was rooted on the platform that hosts it (TryHackMe / HackTheBox), with explicit authorisation from that platform. Don't reproduce any of these techniques against systems you don't own or don't have written permission to test.
-
-— Yassir Zahidi · [portfolio](https://y-zahidi.github.io) · [linkedin](https://www.linkedin.com/in/yassir-zahidi/)
+**Yassir Zahidi** · [Portfolio](https://y-zahidi.github.io) · [LinkedIn](https://www.linkedin.com/in/yassir-zahidi/) · [GitHub](https://github.com/y-zahidi)
